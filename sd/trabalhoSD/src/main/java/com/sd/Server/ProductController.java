@@ -2,6 +2,7 @@ package com.sd.Server;
 
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -55,5 +56,15 @@ public class ProductController {
         return ResponseEntity.noContent().build(); // 204 updated
     }
     
-    
+    @PutMapping("/{id}/status")
+    public ResponseEntity<?> setStatus(@PathVariable int id, @RequestBody Map<String, String> body) throws SQLException{
+        String status = body.get("status");
+        if(!"ATIVO".equals(status) && !"INATIVO".equals(status)){
+            return ResponseEntity.badRequest().body(Map.of("error", "Estado inválido")); // 400
+        }
+        if(!shopDbConnector.setProductStatus(id, status)){
+            return ResponseEntity.notFound().build(); //404
+        }
+        return ResponseEntity.noContent().build(); // 204
+    }
 }

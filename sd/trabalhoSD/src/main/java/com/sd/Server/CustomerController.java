@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sd.Models.CartItem;
 import com.sd.Models.Customer;
 
 @RestController
@@ -34,4 +35,5 @@ public class CustomerController {
     public Customer getCustomer(@PathVariable Integer id) throws SQLException{
         return shopDbConnector.getCustomerById(id);
     }
+
 }

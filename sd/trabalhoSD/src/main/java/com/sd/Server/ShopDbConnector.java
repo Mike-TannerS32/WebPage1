@@ -100,8 +100,8 @@ public class ShopDbConnector {
         p.getName(), p.getCategory(), p.getDescription(), p.getPhoto(), p.getPrice_cents(), p.getStock(), id) > 0;
     }
 
-    public int setProductStatus(int id, String status) throws SQLException{
-        return jdbcTemplate.update("UPDATE products SET status=? WHERE i=?",status, id);
+    public Boolean setProductStatus(int id, String status) throws SQLException{
+        return jdbcTemplate.update("UPDATE products SET status=? WHERE id=?",status, id) > 0;
     }
 
     //listar todos os produtos
